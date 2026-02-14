@@ -1,0 +1,75 @@
+# Lista de palavras bloqueadas para moderação
+badWords:
+#  - badWords1
+#  - badWords2
+# - badWords3
+
+# URL do webhook do Discord para notificações
+discordWebhook:
+  enable: false
+  url: "https://discord.com/api/webhooks/webhooks_code"
+
+# Mensagens automatizadas agendadas (intervalo em milissegundos)
+# * Como 1 segundo = 1000 milissegundos, e 1 minuto = 60 segundos:
+# * 10 minutos=10×60 segundos=600 segundos 600 segundos=600×1000 milissegundos=600.000 ms
+timedMessages:
+  - interval: 1000000
+    message: "🙏 Estamos ao vivo! Se precisar de oração, escreva seu pedido no chat."
+  - interval: 1200000
+    message: "Siga-nos nas redes sociais e acompanhe a programação da semana! ⛪"
+#  - interval: 600000
+#    message: "Join our Community: https://discord.com/invite/invite_code"
+# - interval: 900000
+#   message: "Check out our website: https://example.com"
+
+# Reconhecimento de Frases Naturais (Intents)
+# O bot vai procurar por essas palavras dentro de qualquer frase enviada
+intentRecognition:
+  - name: "oracao"
+    keywords: 
+      - "pedir oração"
+      - "peço oração"
+      - "ore por"
+      - "oração para"
+      - "quero oração"
+    response: "Amém, {user}! Recebemos seu pedido. Estaremos orando por você e sua família! 🙏✨"
+  
+  - name: "Paz do Senhor"
+    keywords: 
+      - "a paz do senhor"
+      - "a paz do Senhor"
+      - "A paz do Senhor"
+      - "A paz do senhor"
+      - "paz do senhor"
+      - "paz de Deus"
+      - "Deus abençoe"
+      - "blessed by God"
+    response: "👋Bem-vindo(a) {user}! Que bom ter você aqui."
+
+  #- name: "pix"
+  #  keywords:
+  #    - "qual o pix"
+  #    - "passa o pix"
+  #    - "chave do pix"
+  #    - "quero ofertar"
+  #    - "como contribuir"
+  #  response: "Olá {user}! Nossa chave PIX é: [SUA CHAVE AQUI]. Deus abençoe sua generosidade! 🙌"
+
+# Comandos clássicos (Iniciados com !)
+commands:
+  #- trigger: "!ajuda"
+  #  response: "Olá {user}! Você pode pedir oração, informações sobre o PIX ou usar !site e !discord."
+  #  description: "Lista de ajuda."
+
+  - trigger: "!site"
+    response: "Visite nosso site oficial: https://www.iapbarreirinha.com.br"
+    description: "Link do site."
+
+  - trigger: "!uptime"
+    response: "A live está ativa há {uptime} minutos! 🔥"
+    description: "Tempo de transmissão."
+
+# Configurações de conexão
+settings:
+  botName: "Mensageiro IAP"
+  checkInterval: 5000 # Tempo de espera entre leitura de mensagens
